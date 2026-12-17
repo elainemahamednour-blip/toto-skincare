@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>توتو — Korean Skin Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-blush: #fdf2f5;
+      --blush-accent: #f6d5df;
+      --mint-soft: #e8f5ee;
+      --mint-border: #bfe3cf;
+      --mint-dark: #256d49;
+      --text-main: #232329;
+      --text-muted: #666675;
+      --card-border: #eee7ea;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-blush);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--card-border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--mint-border);
+      background-color: var(--mint-soft);
+      color: var(--text-main);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.2s ease;
+    }
+
+    .menu-toggle-btn:hover {
+      background-color: var(--blush-accent);
+    }
+
+    /* Stacked Logo: Graphic on top + توتو underneath */
+    .brand-logo-stacked {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 2px 8px;
+      line-height: 1.1;
+    }
+
+    .brand-logo-stacked svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand-logo-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background-color: var(--bg-blush);
+      color: var(--mint-dark);
+      border: 1px solid var(--blush-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover {
+      color: var(--mint-dark);
+    }
+
+    /* Layout Container */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 70px);
+      position: relative;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-white);
+      border-left: 1px solid var(--card-border);
+      padding: 20px 16px;
+      flex-shrink: 0;
+      transition: transform 0.28s ease, width 0.28s ease, padding 0.28s ease, opacity 0.28s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      opacity: 0;
+      border-left: none;
+    }
+
+    .sidebar-section {
+      margin-bottom: 24px;
+    }
+
+    .sidebar-heading {
+      font-size: 16px;
+      font-weight: 800;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--blush-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      width: 100%;
+      text-align: right;
+      background-color: var(--bg-blush);
+      color: var(--text-main);
+      border: 1px solid transparent;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .filter-btn.active {
+      background-color: var(--mint-soft);
+      color: var(--mint-dark);
+      border-color: var(--mint-border);
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background-color: var(--bg-white);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .reset-btn:hover {
+      background-color: var(--blush-accent);
+      color: var(--text-main);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+    }
+
+    /* Full-Width Cover Banner */
+    .wide-cover-banner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      margin-bottom: 22px;
+      background: linear-gradient(120deg, var(--bg-white) 0%, var(--bg-blush) 55%, var(--mint-soft) 100%);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .wide-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+    }
+
+    .wide-cover-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 28px 26px;
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 242, 245, 0.84) 58%, rgba(255, 255, 255, 0.16) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint-border);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .wide-cover-overlay h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .wide-cover-overlay p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: var(--text-main);
+      color: var(--bg-white);
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--mint-dark);
+    }
+
+    /* Quick Skin Type Bar */
+    .skin-quick-bar {
+      background-color: var(--bg-white);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skin-quick-label {
+      font-weight: 800;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--card-border);
+      background-color: var(--bg-blush);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip-btn.active,
+    .chip-btn:hover {
+      background-color: var(--mint-soft);
+      border-color: var(--mint-border);
+      color: var(--mint-dark);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .products-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mint-dark);
+      background-color: var(--mint-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-thumb {
+      height: 180px;
+      background-color: #ffffff;
+      border: 1px solid var(--bg-blush);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cat-tag {
+      background-color: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint-border);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .price-tag {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 2px 0 6px;
+    }
+
+    .rating-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .skin-types-box {
+      border-top: 1px dashed var(--card-border);
+      padding-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .skin-types-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .skin-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .skin-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-blush);
+      border: 1px solid var(--blush-accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .order-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint-border);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .order-btn:hover {
+      background-color: var(--mint-dark);
+      color: var(--bg-white);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--card-border);
+      padding: 20px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .contact-info a {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      color: var(--mint-dark);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      background-color: var(--bg-blush);
+      border: 1px solid var(--blush-accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .social-links a:hover {
+      background-color: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .wide-cover-banner {
+        min-height: 240px;
+      }
+
+      .wide-cover-overlay h1 {
+        font-size: 22px;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        height: calc(100vh - 70px);
+        z-index: 90;
+        box-shadow: -6px 0 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .sidebar.collapsed {
+        transform: translateX(100%);
+        width: var(--sidebar-width);
+        padding: 20px 16px;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle-btn" id="menuToggle" aria-label="فتح وإغلاق القائمة">☰</button>
+      <!-- لوجو توتو: الشكل الهندسي فوق وتحتيه كلمة توتو -->
+      <a href="#top" class="brand-logo-stacked" id="brandLogo">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <!-- Top row -->
+          <rect x="28" y="8" width="12" height="12" fill="#8CC63F"/>
+          <rect x="52" y="8" width="14" height="44" fill="#F7941D"/>
+          <rect x="84" y="8" width="12" height="12" fill="#EC008C"/>
+
+          <!-- Upper-middle horizontal bars -->
+          <rect x="12" y="26" width="34" height="12" fill="#00AEEF"/>
+          <rect x="74" y="26" width="34" height="12" fill="#00AEEF"/>
+
+          <!-- Center left/middle/right -->
+          <rect x="8" y="54" width="12" height="12" fill="#00AEEF"/>
+          <rect x="28" y="42" width="12" height="44" fill="#8CC63F"/>
+          <rect x="44" y="54" width="34" height="12" fill="#00AEEF"/>
+          <rect x="84" y="42" width="12" height="44" fill="#EC008C"/>
+          <rect x="100" y="54" width="12" height="12" fill="#00AEEF"/>
+
+          <!-- Lower horizontal bars -->
+          <rect x="12" y="82" width="34" height="12" fill="#7E227E"/>
+          <rect x="74" y="82" width="34" height="12" fill="#7E227E"/>
+
+          <!-- Bottom row -->
+          <rect x="28" y="100" width="12" height="12" fill="#8CC63F"/>
+          <rect x="52" y="68" width="14" height="44" fill="#F7941D"/>
+          <rect x="84" y="100" width="12" height="12" fill="#EC008C"/>
+        </svg>
+        <span class="brand-logo-text">توتو</span>
+      </a>
+      <span class="brand-badge">Korean Skin Care</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#top">الرئيسية</a>
+      <a href="#products-section">المنتجات</a>
+      <a href="#contact-footer">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <div class="layout" id="top">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>Products</span>
+        </div>
+        <ul class="filter-list" id="categoryFilters">
+          <li><button class="filter-btn active" data-category="ALL">الكل (All Products)</button></li>
+          <li><button class="filter-btn" data-category="SERUM">السيرومات (Serums)</button></li>
+          <li><button class="filter-btn" data-category="TONER">التونرات (Toners)</button></li>
+          <li><button class="filter-btn" data-category="OIL">الزيوت (Oils)</button></li>
+          <li><button class="filter-btn" data-category="SUNSCREEN">الصن سكرين (Sunscreens)</button></li>
+          <li><button class="filter-btn" data-category="MOISTURIZER">المرطبات (Moisturizers)</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>Skin Type</span>
+        </div>
+        <ul class="filter-list" id="skinFilters">
+          <li><button class="filter-btn active" data-skin="ALL">كل أنواع البشرة</button></li>
+          <li><button class="filter-btn" data-skin="الدهنية">الدهنية</button></li>
+          <li><button class="filter-btn" data-skin="الجافة">الجافة</button></li>
+          <li><button class="filter-btn" data-skin="المختلطة">المختلطة</button></li>
+          <li><button class="filter-btn" data-skin="الحساسة">الحساسة</button></li>
+        </ul>
+      </div>
+
+      <button class="reset-btn" id="resetFilters">إعادة ضبط الفلاتر</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Full-Width Cover Banner -->
+      <section class="wide-cover-banner" aria-label="غلاف المتجر">
+        <img
+          id="coverBannerImg"
+          class="wide-cover-img"
+          src="data:image/webp;base64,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"
+          alt="توتو Korean Skin Care Cover"
+        />
+        <div class="wide-cover-overlay">
+          <div>
+            <span class="hero-eyebrow">توتو • KOREAN SKIN CARE</span>
+            <h1>أهلاً بكِ في متجر توتو للعناية الكورية</h1>
+            <p>مجموعة مختارة من السيرومات، التونرات، الزيوت، الصن سكرين، والمرطبات الكورية المصنفة حسب نوع البشرة مع تسعير فوري بالجنيه المصري.</p>
+          </div>
+          <a href="#products-section" class="hero-cta">تصفح المنتجات</a>
+        </div>
+      </section>
+
+      <section class="skin-quick-bar" aria-label="اختيار حسب نوع البشرة">
+        <span class="skin-quick-label">تسوق حسب نوع البشرة:</span>
+        <button class="chip-btn active" data-skin="ALL">الكل</button>
+        <button class="chip-btn" data-skin="الدهنية">الدهنية</button>
+        <button class="chip-btn" data-skin="الجافة">الجافة</button>
+        <button class="chip-btn" data-skin="المختلطة">المختلطة</button>
+        <button class="chip-btn" data-skin="الحساسة">الحساسة</button>
+      </section>
+
+      <section id="products-section">
+        <div class="section-header">
+          <h2 id="sectionTitle">المنتجات — الكل</h2>
+          <span class="products-count" id="productsCount">0 منتج</span>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact-footer">
+    <div>
+      <div>توتو — Korean Skin Care</div>
+      <div class="contact-info">
+        <span>واتساب: <a href="https://wa.me/2012044771220" target="_blank">+2012044771220</a></span>
+        <span>•</span>
+        <span>البريد: <a href="mailto:tarektokoka149@gmile.com">tarektokoka149@gmile.com</a></span>
+      </div>
+    </div>
+    <div class="social-links">
+      <a href="https://wa.me/2012044771220" target="_blank">WhatsApp</a>
+      <a href="https://www.instagram.com/tookaa_tarek?knvt=dHJ0eHRtZmlhY2l2" target="_blank">Instagram</a>
+      <a href="mailto:tarektokoka149@gmile.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    // غيري الرقم ده حسب سعر الصرف للجنيه المصري (EGP)
+    const EXCHANGE_RATE_EGP = 50;
+    const WHATSAPP_NUMBER = "2012044771220";
+
+    const products = [
+      // ================= SERUMS & OILS (49) =================
+      { name: "Beta Glucan Power Moisture Serum", brand: "IUNIK", category: "SERUM", priceUsd: 22, rating: "8.7 / 10", skinTypes: ["الجافة", "المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/iunik-beta-glucan-power-moisture-serum.jpg?v=1775649441352" },
+      { name: "Real Hyaluronic Blue 100 Ampoule", brand: "WELLAGE", category: "SERUM", priceUsd: 28, rating: "8.7 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/wellage-real-hyaluronic-blue-100-ampoule.jpg?v=1777236675086" },
+      { name: "The Honey All-In-One Ampoule", brand: "SCINIC", category: "SERUM", priceUsd: 16, rating: "8.7 / 10", skinTypes: ["المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/scinic-honey-all-in-one-ampoule.webp?v=1777815681001" },
+      { name: "Heartleaf 80% Soothing Ampoule", brand: "ANUA", category: "SERUM", priceUsd: 25, rating: "8.6 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/anua-heartleaf-80-soothing-ampoule.webp?v=1777820289624" },
+      { name: "Light On Serum: Centella + Vita", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 18, rating: "8.6 / 10", skinTypes: ["المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-light-on-serum-centella-vita-c.jpeg?v=1777442881910" },
+      { name: "Niacinamide 20% Serum", brand: "TIRTIR", category: "SERUM", priceUsd: 25, rating: "8.6 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tirtir-niacinamide-20-serum.webp?v=1777442867867" },
+      { name: "Dark Spot Correcting Glow Serum", brand: "AXIS-Y", category: "SERUM", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/axis-y-dark-spot-correcting-glow-serum.jpg" },
+      { name: "DIVE-IN Low Molecular Hyaluronic Acid Serum", brand: "TORRIDEN", category: "SERUM", priceUsd: 16, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/torriden-dive-in-serum.jpg" },
+
+      { name: "Glow Serum: Propolis + Niacinamide", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 16, rating: "8.5 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-glow-serum.jpg" },
+      { name: "Green Tangerine Vita C Dark Spot Serum", brand: "GOODAL", category: "SERUM", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["الدهنية", "المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/goodal-green-tangerine-vita-c-dark-spot-serum.jpg" },
+      { name: "Moisture Serum", brand: "PYUNKANG YUL", category: "SERUM", priceUsd: 26, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/pyunkang-yul-moisture-serum.jpg?v=1777624078592" },
+      { name: "Niacinamide 10 + TXA 4 Dark Spot Correcting Serum", brand: "ANUA", category: "SERUM", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/anua-niacinamide-10-txa-4-dark-spot-serum.png?v=1778476724214" },
+      { name: "Niacinamide 10% + TXA 4% Serum", brand: "ANUA", category: "SERUM", priceUsd: 20, rating: "8.5 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/anua-niacinamide-10-serum.png" },
+      { name: "Repair Serum: Ginseng + Snail Mucin", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-repair-serum.png?v=1778478092909" },
+      { name: "SOS Serum", brand: "TIRTIR", category: "SERUM", priceUsd: 25, rating: "8.5 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tirtir-sos-serum.png?v=1777624884750" },
+      { name: "Soybean Milk Serum", brand: "MIXSOON", category: "SERUM", priceUsd: 28, rating: "8.5 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mixsoon-soybean-milk-serum.png?v=1777734083172" },
+
+      { name: "Spot the Difference Blemish Treatment", brand: "AXIS-Y", category: "SERUM", priceUsd: 14, rating: "8.5 / 10", skinTypes: ["الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/axis-y-spot-the-difference-blemish-treatment.webp?v=1777648008121" },
+      { name: "Vita B3 Source", brand: "TIAM", category: "SERUM", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tiam-vita-b3-source.jpg?v=1776848374919" },
+      { name: "Madagascar Centella Tone Brightening Capsule Ampoule", brand: "SKIN1004", category: "SERUM", priceUsd: 28, rating: "8.4 / 10", skinTypes: ["المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/skin1004-madagascar-centella-tone-brightening-capsule-ampoule.jpg?v=1777724210686" },
+      { name: "All Day Vitamin Brightening & Balancing Facial Serum", brand: "JUMISO", category: "SERUM", priceUsd: 22, rating: "8.3 / 10", skinTypes: ["المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/jumiso-all-day-vitamin-brightening-serum.jpg?v=1776848924141" },
+      { name: "Cicaful Ampoule II", brand: "BEPLAIN", category: "SERUM", priceUsd: 20, rating: "8.3 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beplain-cicaful-ampoule-ii.webp?v=1778312951914" },
+      { name: "Fundamental Watery Oil Drop", brand: "KLAIRS", category: "OIL", priceUsd: 23, rating: "8.3 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/klairs-fundamental-watery-oil-drop.webp?v=1777895242168" },
+      { name: "Mask Fit Azelaic Acid 12% Serum", brand: "TIRTIR", category: "SERUM", priceUsd: 25, rating: "8.3 / 10", skinTypes: ["الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tirtir-azelaic-acid-serum.webp?v=1777811099859" },
+      { name: "Snail Bee Ultimate Serum", brand: "BENTON", category: "SERUM", priceUsd: 24, rating: "8.3 / 10", skinTypes: ["المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/benton-snail-bee-ultimate-serum.jpg?v=1777910055628" },
+
+      { name: "ACNE Spot Cream", brand: "PYUNKANG YUL", category: "SERUM", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/pyunkang-yul-acne-spot-cream.webp?v=1777321578811" },
+      { name: "Freshly Juiced Vitamin Drop", brand: "KLAIRS", category: "SERUM", priceUsd: 23, rating: "8.2 / 10", skinTypes: ["المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/klairs-freshly-juiced-vitamin-drop.jpg?v=1777650025949" },
+      { name: "Hyaluronic Acid 100", brand: "MIZON", category: "SERUM", priceUsd: 13, rating: "8.2 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mizon-hyaluronic-acid-100.png?v=1777820593682" },
+      { name: "Idebenone + Blackberry Complex Serum", brand: "MARY & MAY", category: "SERUM", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mary-and-may-idebenone-blackberry-complex-serum.jpg?v=1776849102607" },
+      { name: "Madecassoside Ampoule", brand: "A'PIEU", category: "SERUM", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/a-pieu-madecassoside-ampoule.jpg?v=1777611750759" },
+      { name: "Tea Tree Cica Ampoule", brand: "BRING GREEN", category: "SERUM", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/bring-green-tea-tree-cica-ampoule.webp?v=1778129705038" },
+      { name: "Vita B3 Source Serum", brand: "TIAM", category: "SERUM", priceUsd: 16, rating: "8.2 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tiam-vita-b3-source-serum.jpg?v=1778139281714" },
+      { name: "Wonder Ceramide Mochi Serum", brand: "TONYMOLY", category: "SERUM", priceUsd: 19, rating: "8.2 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tonymoly-wonder-ceramide-mocchi-serum.webp?v=1777877923521" },
+
+      { name: "Yuja Niacin 30 Days Blemish Care Serum", brand: "JUMISO", category: "SERUM", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/jumiso-yuja-niacin-glow-serum.webp?v=1776352806317" },
+      { name: "Moistfull Collagen Ampoule", brand: "ETUDE", category: "SERUM", priceUsd: 22, rating: "8.1 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/etude-moistfull-collagen-ampoule.jpg?v=1778053735023" },
+      { name: "Black Rice Hyaluronic Serum", brand: "HARUHARU WONDER", category: "SERUM", priceUsd: 20, rating: "8.0 / 10", skinTypes: ["الجافة", "المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/haruharu-black-rice-serum.jpg" },
+      { name: "Calming Serum: Green Tea + Panthenol", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 14, rating: "8.0 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-calming-serum.png" },
+      { name: "Madagascar Centella Asiatica 100 Ampoule", brand: "SKIN1004", category: "SERUM", priceUsd: 18, rating: "8.0 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/skin1004-centella-ampoule.jpg" },
+      { name: "My Signature C Source Vitamin C Serum", brand: "TIAM", category: "SERUM", priceUsd: 20, rating: "8.0 / 10", skinTypes: ["المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tiam-my-signature-c-source.jpg?v=1775728241779" },
+      { name: "Pore Firming Serum: Red Bean PDRN + Peptide", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 17, rating: "8.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-pore-firming-serum-red-bean-pdrn.jpg?v=1797460813717" },
+      { name: "Revive Serum: Ginseng + Snail Mucin", brand: "BEAUTY OF JOSEON", category: "SERUM", priceUsd: 17, rating: "8.0 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-revive-serum.jpeg" },
+
+      { name: "Snail Repair Intensive Ampoule", brand: "MIZON", category: "SERUM", priceUsd: 22, rating: "8.0 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mizon-snail-repair-intensive-ampoule.jpg?v=1775728088026" },
+      { name: "Tea Tree Green Oil", brand: "AROMATICA", category: "OIL", priceUsd: 22, rating: "8.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/aromatica-tea-tree-green-oil.jfif?v=1778141634472" },
+      { name: "Vitamin B,C,E Glow Serum", brand: "MARY & MAY", category: "SERUM", priceUsd: 18, rating: "7.9 / 10", skinTypes: ["المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mary-and-may-vitamin-bce-glow-serum.webp?v=1777869858146" },
+      { name: "Power 10 Formula VE Effector", brand: "IT'S SKIN", category: "SERUM", priceUsd: 18, rating: "7.7 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/its-skin-power-10-formula-ve-effector.png?v=1777018392973" },
+      { name: "Centella Asiatica Ampoule", brand: "ONE THING", category: "SERUM", priceUsd: 14, rating: "7.5 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/one-thing-centella-asiatica-ampoule.jpeg?v=1774662571864" },
+      { name: "Snail Truecica Miracle Repair Serum", brand: "SOME BY MI", category: "SERUM", priceUsd: 20, rating: "7.0 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/somebymi-snail-truecica-serum.jpg" },
+      { name: "Vita C Plus Eraser Toning Serum", brand: "MISSHA", category: "SERUM", priceUsd: 19, rating: "7.0 / 10", skinTypes: ["المختلطة", "الدهنية", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/missha-vita-c-plus-serum.jpg" },
+      { name: "Vital Vita 12 Synergy Serum", brand: "TONYMOLY", category: "SERUM", priceUsd: 16, rating: "7.0 / 10", skinTypes: ["المختلطة", "الدهنية", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tonymoly-vital-vita-12-synergy-serum.jpg" },
+      { name: "Vitapair C Dark Spot Serum", brand: "NATURE REPUBLIC", category: "SERUM", priceUsd: 15, rating: "7.0 / 10", skinTypes: ["الدهنية", "المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/nature-republic-vitapair-c-dark-spot-serum.jpg" },
+
+      // ================= TONERS (32) =================
+      { name: "Essence Toner", brand: "PYUNKANG YUL", category: "TONER", priceUsd: 13, rating: "9.0 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/pyunkang-yul-essence-toner.jpg" },
+      { name: "Heartleaf 77% Soothing Toner", brand: "ANUA", category: "TONER", priceUsd: 18, rating: "9.0 / 10", skinTypes: ["الحساسة", "المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/anua-heartleaf-77-toner.jpg" },
+      { name: "Hyaluronic Acid Toner", brand: "ISNTREE", category: "TONER", priceUsd: 16, rating: "9.0 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/isntree-hyaluronic-acid-toner.jpg" },
+      { name: "Mandelic Acid 5% Skin Prep Water", brand: "BY WISHTREND", category: "TONER", priceUsd: 22, rating: "8.7 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/by-wishtrend-mandelic-acid-5-skin-prep-water.jpg?v=1776847529468" },
+      { name: "Aqua Oasis Toner", brand: "S.NATURE", category: "TONER", priceUsd: 18, rating: "8.6 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/s-nature-aqua-oasis-toner.png?v=1777343176362" },
+      { name: "Black Rice Hyaluronic Toner", brand: "HARUHARU WONDER", category: "TONER", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/haruharu-black-rice-toner.jpg" },
+      { name: "No.3 Super Glowing Essence Toner", brand: "NUMBUZIN", category: "TONER", priceUsd: 15, rating: "8.5 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/numbuzin-no3-super-glowing-essence-toner.png?v=1778135620486" },
+      { name: "Peach 77 Niacin Essence Toner", brand: "ANUA", category: "TONER", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/anua-peach-77-niacin-essence-toner.png?v=1777615433678" },
+
+      { name: "Real Hyaluronic 100 Toner", brand: "WELLAGE", category: "TONER", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/wellage-real-hyaluronic-100-toner.jpg?v=1777732821424" },
+      { name: "Black Rice Hyaluronic Toner", brand: "HARUHARU WONDER", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/haruharu-wonder-black-rice-hyaluronic-toner.jpg?v=1777458504120" },
+      { name: "Calming Deep Moisture Toner", brand: "PYUNKANG YUL", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/pyunkang-yul-calming-deep-moisture-toner.webp?v=1777137713150" },
+      { name: "Galactomyces Ferment Toner", brand: "MIXSOON", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/mixsoon-galactomyces-toner.jpg?v=1777736187881" },
+      { name: "Glow Replenishing Rice Milk", brand: "BEAUTY OF JOSEON", category: "TONER", priceUsd: 18, rating: "8.4 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-glow-replenishing-rice-milk.webp?v=1777871515982" },
+      { name: "Heartleaf Calming Toner Skin Booster", brand: "ABIB", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/abib-heartleaf-calming-toner.jpg?v=1777641130397" },
+      { name: "Houttuynia Cordata Calming Moisture Toner", brand: "GOODAL", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/goodal-houttuynia-cordata-calming-moisture-toner.webp?v=1777740168186" },
+      { name: "Soybean Nourishing Toner", brand: "ROUND LAB", category: "TONER", priceUsd: 22, rating: "8.4 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/round-lab-soybean-nourishing-toner.jpg?v=1777881411348" },
+
+      { name: "Waterfull Hyaluronic Toner", brand: "JUMISO", category: "TONER", priceUsd: 14, rating: "8.4 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/jumiso-waterfull-hyaluronic-toner.webp?v=1777814397567" },
+      { name: "Daily Purifying Treatment Toner", brand: "AXIS-Y", category: "TONER", priceUsd: 22, rating: "8.3 / 10", skinTypes: ["المختلطة", "الدهنية"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/axis-y-daily-purifying-treatment-toner.jpg?v=1777476081532" },
+      { name: "Houttuynia Cordata Extract", brand: "ONE THING", category: "TONER", priceUsd: 14, rating: "8.2 / 10", skinTypes: ["الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/one-thing-houttuynia-cordata-extract.webp?v=1777539042986" },
+      { name: "Pomegranate Nutri-Moisturizing Toner", brand: "FRUDIA", category: "TONER", priceUsd: 22, rating: "8.2 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/frudia-pomegranate-nutri-moisturizing-toner.webp?v=1777880712292" },
+      { name: "Real Floral Toner Lavender", brand: "NACIFIC", category: "TONER", priceUsd: 22, rating: "8.2 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/nacific-real-floral-toner-lavender.jpeg?v=1777881117900" },
+      { name: "Rice Pure Essential Toner", brand: "THANK YOU FARMER", category: "TONER", priceUsd: 22, rating: "8.2 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/thank-you-farmer-rice-pure-essential-toner.jpg?v=1777817159840" },
+      { name: "Tea Tree Relief Toner", brand: "IUNIK", category: "TONER", priceUsd: 18, rating: "8.2 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/iunik-tea-tree-relief-toner.png?v=1777908195861" },
+      { name: "Greenful Balancing Toner", brand: "BEPLAIN", category: "TONER", priceUsd: 18, rating: "8.1 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beplain-greenful-balancing-toner.webp?v=1777617983925" },
+
+      { name: "Mugwort Extract", brand: "ONE THING", category: "TONER", priceUsd: 14, rating: "8.1 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/one-thing-mugwort-extract.png?v=1777955837931" },
+      { name: "1025 Dokdo Toner", brand: "ROUND LAB", category: "TONER", priceUsd: 18, rating: "8.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/roundlab-dokdo-toner.jpg" },
+      { name: "AHA/BHA Clarifying Treatment Toner", brand: "COSRX", category: "TONER", priceUsd: 15, rating: "8.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/cosrx-aha-bha-clarifying-treatment-toner.jpg" },
+      { name: "Clear Skin 8% AHA Essence", brand: "ISNTREE", category: "TONER", priceUsd: 17, rating: "8.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/isntree-clear-skin-bha-toner.jpg" },
+      { name: "Full Fit Propolis Synergy Toner", brand: "COSRX", category: "TONER", priceUsd: 22, rating: "8.0 / 10", skinTypes: ["المختلطة", "الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/cosrx-propolis-toner.jpg" },
+      { name: "Madagascar Centella Toning Toner", brand: "SKIN1004", category: "TONER", priceUsd: 22, rating: "8.0 / 10", skinTypes: ["المختلطة", "الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/skin1004-madagascar-centella-toning-toner.png?v=1797460183278" },
+      { name: "SoonJung pH 5.5 Relief Toner", brand: "ETUDE", category: "TONER", priceUsd: 12, rating: "8.0 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/etude-soonjung-toner.jpg" },
+      { name: "Tea Tree Cica Toner", brand: "BRING GREEN", category: "TONER", priceUsd: 18, rating: "8.0 / 10", skinTypes: ["الدهنية", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/bring-green-tea-tree-cica-toner.webp?v=1777732536848" },
+
+      // ================= SUNSCREENS (12) =================
+      { name: "Matte Sun Stick: Mugwort + Camelia SPF50+ PA++++", brand: "BEAUTY OF JOSEON", category: "SUNSCREEN", priceUsd: 16, rating: "9.0 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-matte-sun-stick.jpg" },
+      { name: "Relief Sun Rice + Probiotics SPF 50+", brand: "BEAUTY OF JOSEON", category: "SUNSCREEN", priceUsd: 16, rating: "9.0 / 10", skinTypes: ["الدهنية", "المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-relief-sun.jpg" },
+      { name: "Ginseng Moist Sun Serum SPF50+ PA++++", brand: "BEAUTY OF JOSEON", category: "SUNSCREEN", priceUsd: 18, rating: "8.7 / 10", skinTypes: ["الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-ginseng-moist-sun-serum.jpg?v=1777967057787" },
+      { name: "Daily Soft Touch Sunscreen SPF 50+ PA++++", brand: "PURITO", category: "SUNSCREEN", priceUsd: 26, rating: "8.6 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/purito-daily-soft-touch-sunscreen.webp?v=1777812790192" },
+      { name: "Heartleaf Calming Moisture Sun Cream SPF50+ PA++++", brand: "GOODAL", category: "SUNSCREEN", priceUsd: 22, rating: "8.6 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/goodal-heartleaf-calming-moisture-sun-cream.png?v=1777882176043" },
+      { name: "Waterfull Hyaluronic Sunscreen SPF50+ PA++++", brand: "JUMISO", category: "SUNSCREEN", priceUsd: 16, rating: "8.6 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/jumiso-waterfull-hyaluronic-sunscreen.webp?v=1777998926338" },
+      { name: "Birch Juice Moisturizing Sunscreen SPF50+", brand: "ROUND LAB", category: "SUNSCREEN", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/round-lab-birch-juice-moisturizing-sunscreen.png" },
+      { name: "Centella Calming Daily Sunscreen", brand: "IUNIK", category: "SUNSCREEN", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/iunik-centella-calming-daily-sunscreen.jpg?v=1777882074915" },
+
+      { name: "UV Defense Me. Calming Sun Stick SPF50+ PA++++", brand: "MAKE P:REM", category: "SUNSCREEN", priceUsd: 24, rating: "8.4 / 10", skinTypes: ["الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/make-prem-uv-defense-me-calming-sun-stick.webp?v=1777739783730" },
+      { name: "Hydro UV Shield Sun Essence SPF50+ PA++++", brand: "TIRTIR", category: "SUNSCREEN", priceUsd: 18, rating: "8.3 / 10", skinTypes: ["الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/tirtir-hydro-uv-shield-sunscreen.png?v=1777618286972" },
+      { name: "UV Defense Me. Calming Sun Cream SPF50+ PA++++", brand: "MAKE P:REM", category: "SUNSCREEN", priceUsd: 22, rating: "8.3 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/make-prem-uv-defense-me-calming-sun-cream.webp?v=1777956760827" },
+      { name: "Aloe Soothing Sun Cream SPF50+ PA+++", brand: "COSRX", category: "SUNSCREEN", priceUsd: 14, rating: "8.0 / 10", skinTypes: ["الحساسة", "الجافة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/cosrx-aloe-soothing-sun-cream.jpg" },
+
+      // ================= MOISTURIZERS (16) =================
+      { name: "Beta Glucan Daily Moisture Cream", brand: "IUNIK", category: "MOISTURIZER", priceUsd: 21, rating: "8.6 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/iunik-beta-glucan-daily-moisture-cream.jpg?v=1776847652807" },
+      { name: "Panthecell Repair Cica Cream", brand: "BIOHEAL BOH", category: "MOISTURIZER", priceUsd: 28, rating: "8.6 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/bioheal-boh-panthecell-repair-cica-cream.png?v=1777728878405" },
+      { name: "Skin-Glow Essence Cream", brand: "BIODANCE", category: "MOISTURIZER", priceUsd: 24, rating: "8.6 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/biodance-skin-glow-essence-cream.png?v=1777616002613" },
+      { name: "Advanced Snail 92 All in One Cream", brand: "COSRX", category: "MOISTURIZER", priceUsd: 22, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/cosrx-advanced-snail-92-all-in-one-cream.jpg" },
+
+      { name: "Ceramide Ato Lotion", brand: "ILLIYOON", category: "MOISTURIZER", priceUsd: 18, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/illiyoon-ceramide-ato-lotion.webp?v=1777474964894" },
+      { name: "Cicarelief Cream", brand: "REAL BARRIER", category: "MOISTURIZER", priceUsd: 24, rating: "8.5 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/real-barrier-cicarelief-cream.jpg?v=1778136397786" },
+      { name: "Dynasty Cream", brand: "BEAUTY OF JOSEON", category: "MOISTURIZER", priceUsd: 16, rating: "8.5 / 10", skinTypes: ["الجافة", "المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/beauty-of-joseon-dynasty-cream.jpg" },
+      { name: "Madagascar Centella Probio-Cica Enrich Cream", brand: "SKIN1004", category: "MOISTURIZER", priceUsd: 24, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/skin1004-madagascar-centella-probio-cica-enrich-cream.jpg?v=1777732591019" },
+
+      { name: "Moisture Cream", brand: "PYUNKANG YUL", category: "MOISTURIZER", priceUsd: 17, rating: "8.5 / 10", skinTypes: ["الجافة", "الحساسة", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/pyunkang-yul-moisture-cream.jpg" },
+      { name: "Oil-Free Ultra-Moisturizing Lotion with Birch Sap", brand: "COSRX", category: "MOISTURIZER", priceUsd: 16, rating: "8.5 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/cosrx-oil-free-ultra-moisturizing-lotion.jpg" },
+      { name: "Pine Calming Cica Cream", brand: "ROUND LAB", category: "MOISTURIZER", priceUsd: 26, rating: "8.5 / 10", skinTypes: ["الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/round-lab-pine-calming-cica-cream.jpg?v=1777893706749" },
+      { name: "Probiotics Skin Barrier Cica Balm", brand: "ILLIYOON", category: "MOISTURIZER", priceUsd: 20, rating: "8.5 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/illiyoon-probiotics-skin-barrier-cica-balm.jpg" },
+
+      { name: "Power 10 Formula LI Cream Firefighter", brand: "IT'S SKIN", category: "MOISTURIZER", priceUsd: 22, rating: "7.8 / 10", skinTypes: ["الحساسة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/its-skin-power-10-formula-li-cream.png?v=1777018248680" },
+      { name: "AHA BHA PHA 30 Days Miracle Cream", brand: "SOME BY MI", category: "MOISTURIZER", priceUsd: 19, rating: "7.5 / 10", skinTypes: ["الدهنية", "المختلطة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/somebymi-aha-bha-pha-30-days-miracle-cream.png?v=1778132810283" },
+      { name: "Balanceful Cica Cream", brand: "TORRIDEN", category: "MOISTURIZER", priceUsd: 20, rating: "7.5 / 10", skinTypes: ["الحساسة", "المختلطة", "الجافة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/torriden-balanceful-cica-cream.jpeg" },
+      { name: "Black Rice Moisture Airyfit Daily Cream", brand: "HARUHARU WONDER", category: "MOISTURIZER", priceUsd: 22, rating: "7.5 / 10", skinTypes: ["الجافة", "المختلطة", "الحساسة"], img: "https://xceesesliizkipehrfhu.supabase.co/storage/v1/object/public/product-images/haruharu-black-rice-moisture-cream.png" }
+    ];
+
+    let selectedCategory = "ALL";
+    let selectedSkin = "ALL";
+
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+    const productsGrid = document.getElementById("productsGrid");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const productsCount = document.getElementById("productsCount");
+    const resetFiltersBtn = document.getElementById("resetFilters");
+
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+
+    function formatEgp(usd) {
+      const egp = Math.round(usd * EXCHANGE_RATE_EGP);
+      return `${egp.toLocaleString("ar-EG")} ج.م`;
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === "OIL") return "الزيوت (Oils)";
+      if (cat === "TONER") return "التونرات (Toners)";
+      if (cat === "SUNSCREEN") return "الصن سكرين (Sunscreens)";
+      if (cat === "MOISTURIZER") return "المرطبات (Moisturizers)";
+      if (cat === "SERUM") return "السيرومات (Serums)";
+      return "الكل";
+    }
+
+    function getCategoryBadge(cat) {
+      if (cat === "OIL") return "OIL / زيت";
+      if (cat === "TONER") return "TONER / تونر";
+      if (cat === "SUNSCREEN") return "SUNSCREEN / صن سكرين";
+      if (cat === "MOISTURIZER") return "MOISTURIZER / مرطب";
+      return "SERUM / سيروم";
+    }
+
+    function syncActiveButtons() {
+      document.querySelectorAll("#categoryFilters .filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === selectedCategory);
+      });
+
+      document.querySelectorAll("#skinFilters .filter-btn, .skin-quick-bar .chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.skin === selectedSkin);
+      });
+    }
+
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchCategory = selectedCategory === "ALL" || item.category === selectedCategory;
+        const matchSkin = selectedSkin === "ALL" || item.skinTypes.includes(selectedSkin);
+        return matchCategory && matchSkin;
+      });
+
+      const catLabel = getCategoryLabel(selectedCategory);
+      const skinLabel = selectedSkin === "ALL" ? "" : ` — بشرة ${selectedSkin}`;
+      sectionTitle.textContent = `المنتجات — ${catLabel}${skinLabel}`;
+      productsCount.textContent = `${filtered.length} منتج`;
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `<p>لا توجد منتجات مطابقة لهذا الاختيار حالياً.</p>`;
+        return;
+      }
+
+      productsGrid.innerHTML = filtered
+        .map((item) => {
+          const priceEgp = formatEgp(item.priceUsd);
+          const waMessage = encodeURIComponent(
+            `مرحباً، أود الاستفسار/الطلب عن منتج: ${item.name} (${item.brand}) — السعر: ${priceEgp}`
+          );
+          const skinBadgesHtml = item.skinTypes
+            .map((type) => `<span class="skin-badge">${type}</span>`)
+            .join("");
+
+          return `
+            <article class="product-card">
+              <div>
+                <div class="product-thumb">
+                  <img src="${item.img}" alt="${item.name}" loading="lazy" />
+                </div>
+                <div class="card-top-row">
+                  <span class="cat-tag">${getCategoryBadge(item.category)}</span>
+                  <span class="price-tag">${priceEgp}</span>
+                </div>
+                <div class="brand-name">${item.brand}</div>
+                <h3 class="product-name">${item.name}</h3>
+                <div class="rating-text">التقييم: ${item.rating}</div>
+                <div class="skin-types-box">
+                  <span class="skin-types-label">مناسب لأنواع البشرة:</span>
+                  <div class="skin-badges">${skinBadgesHtml}</div>
+                </div>
+              </div>
+              <a class="order-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}" target="_blank">
+                اطلب عبر واتساب
+              </a>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.querySelectorAll("#categoryFilters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCategory = btn.dataset.category;
+        syncActiveButtons();
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll("#skinFilters .filter-btn, .skin-quick-bar .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSkin = btn.dataset.skin;
+        syncActiveButtons();
+        renderProducts();
+      });
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      selectedCategory = "ALL";
+      selectedSkin = "ALL";
+      syncActiveButtons();
+      renderProducts();
+    });
+
+    syncActiveButtons();
+    renderProducts();
+  </script>
+</body>
+</html>
